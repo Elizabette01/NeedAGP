@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GP Appointment Optimiser</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin:20px;}
+        table {border-collapse: collapse; width: 100%;}
+        th, td {border: 1px solid #ccc; padding: 8px; text-align: center;}
+        th {background-color: #f2f2f2;}
+        .slot {min-height: 40px;}
+        button {margin-left:5px;}
+    </style>
+</head>
+<body>
+    <h1>GP Appointment Slots</h1>
+    <button id="optimiseBtn">Optimise Schedule</button>
+    <div id="msg"></div>
+    <table>
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Morning (9‑12)</th>
+                <th>Midday (12‑15)</th>
+                <th>Afternoon (15‑18)</th>
+            </tr>
+        </thead>
+        <tbody id="scheduleBody">
+        </tbody>
+    </table>
+
+<script>
+async function loadSchedule() {
+    const resp = await fetch('http://127.0.0.1:5000/schedule');
+    const data = await resp.json(); // array of slot indices per patient
+    const patients = await fetch('data/patients.json').then(r=>r.json());
+    const tbody = document.getElementById('scheduleBody');
+    tbody.innerHTML = '';
+    patients.forEach((p, idx) => {
+        const row = tbody.insertRow();
+        const nameCell = row.insertCell();
+        nameCell.textContent = p.name;
+        const slots = [0,0,0]; // morning, midday, afternoon
+        slots[data[idx]] = 1;
+        ['morning','midday','afternoon'].forEach((s,i)=>{
+            const cell = row.insertCell();
+            cell.className = 'slot';
+            if (slots[i]) cell.textContent = '✓ Booked';
+            else cell.textContent = '–';
+        });
+    });
+}
+document.getElementById('optimiseBtn').addEventListener('click', async ()=>{
+    document.getElementById('msg').textContent = 'Optimising...';
+    const resp = await fetch('http://127.0.0.1:5000/optimise', {method:'POST'});
+    const result = await resp.json();
+    document.getElementById('msg').textContent = `Optimisation done. Score: ${result.score_before.toFixed(1)} → ${result.score_after.toFixed(1)}`;
+    loadSchedule();
+});
+loadSchedule();
+</script>
+</body>
+</html>

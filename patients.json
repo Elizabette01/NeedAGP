@@ -1,0 +1,48 @@
+[
+  {
+    "id": "p001",
+    "name": "Gabriele",
+    "conditions": [
+      "dermatitis",
+      "eczema"
+    ],
+    "ongoing": true,
+    "severity": 8,
+    "last_seen": "2026-03-01",
+    "preferred_slot": "morning"
+  },
+  {
+    "id": "p002",
+    "name": "Aisha",
+    "conditions": [
+      "depression",
+      "anxiety"
+    ],
+    "ongoing": true,
+    "severity": 6,
+    "last_seen": "2026-03-10",
+    "preferred_slot": "afternoon"
+  },
+  {
+    "id": "p003",
+    "name": "Liam",
+    "conditions": [
+      "adhd"
+    ],
+    "ongoing": true,
+    "severity": 7,
+    "last_seen": "2026-03-15",
+    "preferred_slot": "morning"
+  },
+  {
+    "id": "p004",
+    "name": "Sara",
+    "conditions": [
+      "hypertension"
+    ],
+    "ongoing": false,
+    "severity": 4,
+    "last_seen": "2026-02-20",
+    "preferred_slot": "afternoon"
+  }
+]

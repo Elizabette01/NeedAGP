@@ -1,0 +1,11 @@
+{
+  "name": "gp-appointment-lovable",
+  "version": "1.0.0",
+  "description": "Simple frontend for GP appointment optimiser",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080"
+  },
+  "author": "",
+  "license": "MIT"
+}
